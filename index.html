@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Document</title>
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    </head>
+    <body>
+        <section class="max-w-5xl mx-auto">
+            <h1 class="text-center font-bold text-[20px] mb-[30px]">
+                User List
+            </h1>
+            <div class="flex justify-between items-center">
+                <div>
+                    <div>
+                        <input
+                            class="py-[5px] border border-gray-300 rounded-lg pl-3 pr-3 text-[13px]"
+                            type="text"
+                            placeholder="search username or name"
+                            size="23"
+                            id="myInput"
+                            oninput="inputValue(event)"
+                        />
+                    </div>
+                </div>
+                <div class="flex items-center gap-4">
+                    <div>
+                        <select>
+                            <option value="">All countries</option>
+                            <option value="Uzbekistan">Uzbekistan</option>
+                            <option value="Russia">Russia</option>
+                            <option value="Tadjikistan">Tadjikistan</option>
+                            <option value="Turkmenistan">Turkmenistan</option>
+                        </select>
+                    </div>
+                    <div>
+                        <input
+                            class="border border-gray-300 rounded-lg pl-3 pr-3"
+                            type="age"
+                            min="0"
+                            max="120"
+                            placeholder="starting age"
+                            size="10"
+                        />
+                        <span>-</span>
+                        <input
+                            class="border border-gray-300 rounded-lg pl-3 pr-3"
+                            type="age"
+                            min="0"
+                            max="120"
+                            placeholder="ending age"
+                            size="10"
+                        />
+                    </div>
+                    <div>
+                        <button
+                            class="bg-red-500 text-white font-medium py-1 px-6 rounded-lg shadow-sm hover:bg-red-600 hover:shadow-md active:bg-red-700 active:scale-95 focus:outline-none focus:ring-2 focus:ring-red-400 focus:ring-offset-2 transition-all duration-200 ease-in-out"
+                        >
+                            filter
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-3">
+                <table class="w-full mt-[30px]">
+                    <tr>
+                        <thead class="bg-gray-100">
+                            <th
+                                class="border-r border-white px-3 py-2 text-center font-semibold"
+                            >
+                                Foydalanuvchi
+                            </th>
+                            <th
+                                class="border-r border-white px-3 py-2 text-center font-semibold"
+                            >
+                                Nomi
+                            </th>
+                            <th
+                                class="border-r border-white px-3 py-2 text-center font-semibold"
+                            >
+                                Davlat
+                            </th>
+                            <th
+                                class="border-r border-white px-3 py-2 text-center font-semibold"
+                            >
+                                Yosh
+                            </th>
+                            <th
+                                class="border-r border-white px-3 py-2 text-center font-semibold"
+                            >
+                                Ko'nikmalar
+                                <button
+                                    onclick="sortBySkills('asc')"
+                                    class="text-xs px-3 py-1 rounded-md border border-gray-300 bg-gray-100 text-gray-700 transition duration-200 hover:bg-gray-200 hover:border-gray-400 active:scale-95 active:bg-gray-300"
+                                >
+                                    🔼
+                                </button>
+                                <button
+                                    onclick="sortBySkills('asc')"
+                                    class="text-xs px-3 py-1 rounded-md border border-gray-300 bg-gray-100 text-gray-700 transition duration-200 hover:bg-gray-200 hover:border-gray-400 active:scale-95 active:bg-gray-300"
+                                >
+                                    🔽
+                                </button>
+                            </th>
+                            <th
+                                class="border-r border-white px-3 py-2 text-center font-semibold"
+                            >
+                                Faollik
+                            </th>
+                            <th
+                                class="border-r border-white px-3 py-2 text-center font-semibold"
+                            >
+                                Kontestlar
+                            </th>
+                            <th
+                                class="border-r border-white px-3 py-2 text-center font-semibold"
+                            >
+                                Bellashuvlar
+                            </th>
+                            <th
+                                class="border-r border-white px-3 py-2 text-center font-semibold"
+                            >
+                                Streak
+                            </th>
+                            <th
+                                class="border-r border-white px-3 py-2 text-center font-semibold"
+                            >
+                                Keepcoin
+                                <button
+                                    class="bg-[#166199] text-white rounded-lg px-[4px] py-[3px]"
+                                    onclick="sortByStreak()"
+                                >
+                                    sort
+                                </button>
+                            </th>
+                            <th
+                                class="border-r border-white px-3 py-2 text-center font-semibold"
+                            >
+                                Oxirgi kirish
+                            </th>
+                        </thead>
+                    </tr>
+                    <tbody id="usersTable"></tbody>
+                </table>
+            </div>
+
+            <div class="flex justify-center items-center gap-3 mt-6">
+                <button
+                    onclick="prevPage()"
+                    class="px-4 py-2 rounded-lg border bg-white text-gray-700 shadow-sm hover:bg-gray-100 active:scale-95 transition duration-150"
+                >
+                    ◀ Prev
+                </button>
+
+                <span
+                    id="pageInfo"
+                    class="px-4 py-1 rounded-lg bg-gray-100 text-gray-800 font-semibold shadow-inner"
+                ></span>
+
+                <button
+                    onclick="nextPage()"
+                    class="px-4 py-2 rounded-lg border bg-white text-gray-700 shadow-sm hover:bg-gray-100 active:scale-95 transition duration-150"
+                >
+                    Next ▶
+                </button>
+
+                <select
+                    onchange="changePageSize(event)"
+                    class="ml-2 px-3 py-2 rounded-lg border bg-white text-gray-700 shadow-sm focus:outline-none focus:ring-2 focus:ring-blue-400"
+                >
+                    <option value="5">5 / page</option>
+                    <option value="10" selected>10 / page</option>
+                    <option value="20">20 / page</option>
+                </select>
+            </div>
+        </section>
+
+        <script src="app.js"></script>
+    </body>
+</html>
